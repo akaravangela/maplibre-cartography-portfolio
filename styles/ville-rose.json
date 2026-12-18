@@ -133,7 +133,7 @@
         "tunnel"
       ],
       "paint": {
-        "fill-color": "#a9cbd6"
+        "fill-color": "#7FB3C8"
       }
     },
     {
@@ -147,7 +147,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#8fb8c6",
+        "line-color": "#7FB3C8",
         "line-width": [
           "interpolate",
           [
