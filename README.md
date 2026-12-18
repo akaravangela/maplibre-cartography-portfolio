@@ -13,7 +13,7 @@ Web map styles written directly in the **MapLibre GL style specification** (vect
 
 ## Ville Rose — design notes
 
-**Concept.** Toulouse is called *la Ville Rose* because of its pink brick. The palette builds on that: warm paper background, brick-pink buildings, terracotta motorways, and muted blue-green water so the Garonne stays the main cool element.
+**Concept.** Toulouse is called *la Ville Rose* because of its pink brick. The palette builds on that: warm paper background, brick-pink buildings, terracotta motorways, and water is a deeper blue (#7FB3C8) so the Garonne and the Canal du Midi stand out clearly from the parks.
 
 **Zoom hierarchy (what appears, what drops out)**
 
