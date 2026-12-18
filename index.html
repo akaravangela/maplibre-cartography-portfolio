@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anna Karavangela — Cartography portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{margin:0;background:#f8f1e7;color:#3a2a28;font-family:Georgia,serif}
+  main{max-width:860px;margin:0 auto;padding:56px 24px}
+  h1{font-size:40px;margin:0}
+  .sub{font-family:system-ui,sans-serif;color:#6e5751;margin:6px 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  a.card{display:block;background:#fff;border:1px solid #e2c3b3;border-radius:10px;padding:20px;
+         text-decoration:none;color:inherit;font-family:system-ui,sans-serif}
+  a.card:hover{border-color:#a84f37}
+  .card h2{font-family:Georgia,serif;margin:0 0 6px;color:#a84f37}
+  .tags{font-size:12px;color:#8a6f7d;margin-top:10px}
+  footer{margin-top:48px;font-family:system-ui,sans-serif;font-size:13px;color:#6e5751}
+  footer a{color:#a84f37}
+</style>
+</head>
+<body>
+<main>
+  <h1>Anna Karavangela</h1>
+  <p class="sub">Cartographer &amp; GIS engineer · Toulouse, France</p>
+  <div class="grid">
+    <a class="card" href="maps/ville-rose.html">
+      <h2>Ville Rose</h2>
+      A warm, brick-toned web map style for Toulouse, designed zoom level by zoom level.
+      <div class="tags">MapLibre GL · vector tiles · expressions · typography</div>
+    </a>
+    <a class="card" href="maps/relief-3d.html">
+      <h2>Ville Rose 3D</h2>
+      The same style with terrain, hillshade and height-coloured 3D buildings, from the city to the Pyrenees.
+      <div class="tags">terrain · fill-extrusion · hillshade</div>
+    </a>
+  </div>
+  <footer>
+    Source and design notes on <a href="https://github.com/YOUR-USERNAME/maplibre-cartography-portfolio">GitHub</a> ·
+    akaravangela@gmail.com
+  </footer>
+</main>
+</body>
+</html>

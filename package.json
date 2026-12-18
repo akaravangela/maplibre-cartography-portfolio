@@ -1,0 +1,11 @@
+{
+  "name": "maplibre-cartography-portfolio",
+  "private": true,
+  "scripts": {
+    "validate": "gl-style-validate styles/*.json",
+    "serve": "npx http-server -c-1 -p 8080 ."
+  },
+  "devDependencies": {
+    "@maplibre/maplibre-gl-style-spec": "27.6.0"
+  }
+}

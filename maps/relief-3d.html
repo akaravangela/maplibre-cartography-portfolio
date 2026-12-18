@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ville Rose 3D — terrain and buildings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.js"></script>
+<style>
+  html,body,#map{margin:0;height:100%;font-family:system-ui,sans-serif}
+  .panel{position:absolute;top:12px;left:12px;background:#f8f1e7ee;border:1px solid #e2c3b3;
+         border-radius:8px;padding:10px 14px;color:#3a2a28;font-size:13px}
+  .panel h1{font-size:16px;margin:0 0 6px}
+  .panel button{display:block;width:100%;margin:4px 0;padding:6px;border:1px solid #c98d73;
+         background:#fff;border-radius:6px;cursor:pointer;color:#3a2a28}
+  .panel button:hover{background:#f6d9c4}
+  .panel a{color:#a84f37}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Ville Rose · 3D</h1>
+  <button data-go="city">Toulouse: Capitole</button>
+  <button data-go="pyrenees">Pyrenees: Pic du Midi</button>
+  <a href="../index.html">portfolio</a>
+</div>
+<script>
+  // Same base style as the 2D map, extended at runtime with terrain, hillshade and 3D buildings.
+  const DEM = {
+    type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 15,
+    tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+    attribution: 'Terrain: <a href="https://github.com/tilezen/joerd">Mapzen Terrain Tiles</a>'
+  };
+  const map = new maplibregl.Map({
+    container: 'map', style: '../styles/ville-rose.json',
+    center: [1.4437, 43.6045], zoom: 16, pitch: 62, bearing: -25, maxPitch: 85, hash: true
+  });
+  map.addControl(new maplibregl.NavigationControl({visualizePitch: true}));
+
+  map.on('load', () => {
+    map.addSource('dem', DEM);
+    map.addSource('dem-shade', DEM); // separate source for hillshade (recommended by MapLibre)
+    map.setTerrain({source: 'dem', exaggeration: 1.3});
+    map.addControl(new maplibregl.TerrainControl({source: 'dem', exaggeration: 1.3}));
+
+    // Hillshade sits under water and roads so relief reads without muddying the city.
+    map.addLayer({
+      id: 'hillshade', type: 'hillshade', source: 'dem-shade',
+      paint: {
+        'hillshade-shadow-color': '#6b4a3f',
+        'hillshade-highlight-color': '#fffaf2',
+        'hillshade-accent-color': '#8a6f60',
+        'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], 8, 0.6, 14, 0.3]
+      }
+    }, 'water');
+
+    // Replace flat buildings with extrusions, coloured by height (low = pink brick, high = deep terracotta).
+    map.setLayoutProperty('building', 'visibility', 'none');
+    map.addLayer({
+      id: 'building-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building',
+      minzoom: 14,
+      paint: {
+        'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8],
+                                 0, '#efd0c0', 15, '#e0a48c', 40, '#b9654d'],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 8]],
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+        'fill-extrusion-opacity': 0.92
+      }
+    }, 'label-water');
+
+    if (map.setSky) map.setSky({'sky-color': '#cfe3ec', 'horizon-color': '#f8f1e7', 'sky-horizon-blend': 0.6, 'fog-color': '#f3e6da', 'fog-ground-blend': 0.4});
+  });
+
+  const views = {
+    city:     {center: [1.4437, 43.6045], zoom: 16, pitch: 62, bearing: -25},
+    pyrenees: {center: [0.1424, 42.9366], zoom: 12.2, pitch: 70, bearing: 160}
+  };
+  document.querySelectorAll('[data-go]').forEach(b =>
+    b.onclick = () => map.flyTo({...views[b.dataset.go], duration: 6000, essential: true}));
+</script>
+</body>
+</html>
