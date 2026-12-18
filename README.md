@@ -26,6 +26,8 @@ Web map styles written directly in the **MapLibre GL style specification** (vect
 
 Buildings fade in between zoom 13 and 14 (shortened from 14.5) so the blocks appear quickly once the street layout is readable, without hiding the streets at zoom 13.
 
+City labels are 2px larger at every zoom so Toulouse and the main towns read first, while smaller places stay secondary.
+
 **Techniques used**
 - `interpolate` + `match` together: road widths scale exponentially with zoom **and** by road class in one expression
 - Data-driven colour: building colour interpolated on `render_height`
