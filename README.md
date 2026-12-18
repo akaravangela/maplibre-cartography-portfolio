@@ -24,6 +24,8 @@ Web map styles written directly in the **MapLibre GL style specification** (vect
 | 13–14 | Minor roads, neighbourhoods, buildings fade in | Change from urban fabric to streets |
 | 15+ | POI names (filtered by rank, more as you zoom), road names, paths | Street-level detail; country and town labels drop out |
 
+Buildings fade in between zoom 13 and 14 (shortened from 14.5) so the blocks appear quickly once the street layout is readable, without hiding the streets at zoom 13.
+
 **Techniques used**
 - `interpolate` + `match` together: road widths scale exponentially with zoom **and** by road class in one expression
 - Data-driven colour: building colour interpolated on `render_height`
