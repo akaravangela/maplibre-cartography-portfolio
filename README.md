@@ -2,7 +2,7 @@
 
 Web map styles written directly in the **MapLibre GL style specification** (vector tiles, expressions, data-driven styling, 3D).
 
-**Live:** https://YOUR-USERNAME.github.io/maplibre-cartography-portfolio/
+**Live:** https://akaravangela.github.io/maplibre-cartography-portfolio/
 
 | Map | What it shows |
 |---|---|
